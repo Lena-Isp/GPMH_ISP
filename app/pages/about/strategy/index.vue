@@ -3,6 +3,7 @@
 const siteStore = useSiteStore()
 const { strategyPageData } = storeToRefs(siteStore)
 await useAsyncData('strategyDataInit', () => siteStore.fetchStrategy())
+usePageSeo({seo: computed(() => strategyPageData.value?.seo)})
 </script>
 
 <template>
@@ -43,9 +44,9 @@ await useAsyncData('strategyDataInit', () => siteStore.fetchStrategy())
 
 <style lang="scss" scoped>
 .strategy {
-  margin-top: em(88);
+  margin-top: em(60);
   @include mq('desktop') {
-    margin-top: em(60);
+    margin-top: em(88);
   }
   h1 {
     word-break: break-all;
@@ -61,7 +62,7 @@ await useAsyncData('strategyDataInit', () => siteStore.fetchStrategy())
   margin-top: em(100);
   margin-bottom: em(60);
   @include mq('desktop') {
-    margin-top: em(280);
+    margin-top: em(200);
     margin-bottom: em(200);
   }
 }
@@ -73,7 +74,6 @@ await useAsyncData('strategyDataInit', () => siteStore.fetchStrategy())
   @include mq('desktop') {
     flex-direction: row;
     flex-wrap: wrap;
-    margin-bottom: em(180);
   }
 }
 </style>

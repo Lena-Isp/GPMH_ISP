@@ -15,9 +15,11 @@ const { getFormatted } = useFormattedDate()
 const newsStore = useNewsStore()
 const { currentArticle } = storeToRefs(newsStore)
 const { data: result, error } = await useAsyncData(
-  `news-${route?.params?.id}-${locale?.value}`, 
+  `news-${route?.params?.slug}-${locale?.value}`, 
   () => newsStore.fetchNewsBySlug(route?.params?.slug)
 )
+
+usePageSeo({seo: computed(() => currentArticle.value?.seo)})
 
 //редирект для страницы, где нет английской версии
 if (result.value?.isRedirect) {
@@ -65,8 +67,10 @@ if (error.value) {
     <!--справа блок-->
     <template #content>
       <!--Картинка-->
-      <img :src="currentArticle?.preview_webp" alt="" class="img">
-
+      <picture>
+        <source :srcset="currentArticle?.preview_webp" type="image/webp">
+        <img :src="currentArticle?.preview" :alt="currentArticle?.preview_alt" class="img" fetchpriority="high" width="100%" height="100%">
+      </picture>
       <!--Превью текст-->
       <Text
         tag="span"

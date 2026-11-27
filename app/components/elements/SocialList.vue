@@ -67,17 +67,17 @@ const networks = computed(() => {
     <a 
       v-if="iconItem?.icon"
       :href="mode === 'link' && iconItem?.link"
+      :aria-label="iconItem?.name || iconItem?.title || iconItem?.icon"
       rel="noopener noreferrer"
       target="_blank"
       @click="share($event, iconItem?.share)"
     >
-      <Icon
-        mode="svg"
-        :name="`icons:${iconItem?.icon}`"
-        :style="{'color': color}"
+      <IconSvg
+        :name="iconItem?.icon"
+        :color="color"
+        :size="footer ? [$iconSize.NEW_MEDIUM_MOB, $iconSize.NEW_MEDIUM] : [$iconSize.MEDIUM_MOB, $iconSize.MEDIUM]"
         class="sosial-icon__item"
-        width="auto"
-        :height="footer ? '2em' : '2.5em' "
+        aria-hidden="true"
       />
     </a>
   </template>

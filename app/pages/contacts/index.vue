@@ -9,6 +9,8 @@ import {
 
 const siteStore = useSiteStore()
 const { settingsData } = storeToRefs(siteStore)
+usePageSeo({seo: computed(() => settingsData?.value?.seo)})
+
 // Настройки начального экрана карты
 const mapSettings = {
   location: {

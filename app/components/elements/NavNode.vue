@@ -57,15 +57,12 @@ const isItemActive = (item) => {
   const [targetPath, ...hashParts] = target.split('#')
   const targetHash = hashParts.join('#')
 
-  // Для категорий активность определяется по hash.
   if (targetHash) {
     return (
       currentPath.value === targetPath &&
       normalizeHash(route.hash) === normalizeHash(targetHash)
     )
   }
-
-  // Для обычных страниц учитываем вложенные маршруты.
   return (
     currentPath.value === targetPath ||
     currentPath.value.startsWith(`${targetPath}/`)
@@ -76,7 +73,6 @@ const isItemActive = (item) => {
 // Вложенные уровни получают цвет активной цепочки.
 const isActiveBranch = computed(() => {
   if (isItemActive(props.item)) return true
-  // Проверяем категорию и её вложенные элементы.
   if (props?.depth === 1 && currentPartnerId.value) {
     return containsCurrentPartner(props.item)
   }

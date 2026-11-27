@@ -1,233 +1,45 @@
 <script setup>
-const historyDataMock = {
-	"data": [
-		{
-			"id": 1005,
-			"name": "2023",
-			"slug": "2023",
-			"history": [
-				{
-					"id": 800,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				}
-			]
-		},
-		{
-			"id": 1007,
-			"name": "2023",
-			"slug": "2023",
-			"history": [
-				{
-					"id": 1008,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				}
-			]
-		},
-		{
-			"id": 500,
-			"name": "2023",
-			"slug": "2023",
-			"history": [
-				{
-					"id": 701,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				},
-				{
-					"id": 702,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				},
-				{
-					"id": 703,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				},
-				{
-					"id": 704,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				},
-				{
-					"id": 705,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				},
-				{
-					"id": 706,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				},
-				{
-					"id": 707,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				},
-				{
-					"id": 708,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				},
-				{
-					"id": 709,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				},
-			]
-		},
-		{
-			"id": 1006,
-			"name": "2024",
-			"slug": "2024",
-			"history": [
-				{
-					"id": 1004,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/13/297/13297/6822028c1ef90.png",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/13/297/13297/6822028c1ef90-webp.webp",
-					"image_alt": "Фото 2024",
-					"video": null,
-					"slug": "razvlekatelnye-onlain-resursy-vokrugtv-i-srsly-integrirovany-v-strukturu-obieedinennoi-redakcii-izdatelstva-sem-dnei",
-					"name": "Развлекательные онлайн-ресурсы ВокругТВ и SRSLY интегрированы в структуру объединенной редакции Издательства «Семь Дней» .",
-					"description": null,
-					"seo": {
-						"title": "Развлекательные онлайн-ресурсы ВокругТВ и SRSLY интегрированы в структуру объединенной редакции Издательства «Семь Дней» .",
-						"description": "",
-						"keywords": ""
-					}
-        },
-        {
-					"id": 1002,
-					"image": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee.jpg",
-					"image_webp": "https://www.gazprom-media.com/storage/uploads/history/image/0/10/934/10934/617d0c33d8193506b623b787f00320ee-webp.webp",
-					"image_alt": "Фото 2023",
-					"video": null,
-					"slug": "gazprom-media-holding-stal-vladelcem-kontroliruyushchey-doli-krupneyshego-v-rossii-blogerskogo-agentstva-insayt-lyudi",
-					"name": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-					"description": "<p>&laquo;Газпром-Медиа Холдинг&raquo; стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства &laquo;Инсайт Люди&raquo;</p>",
-					"seo": {
-						"title": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди».",
-						"description": "«Газпром-Медиа Холдинг» стал владельцем контролирующей доли продюсерского центра и крупнейшего блогерского агентства «Инсайт Люди»",
-						"keywords": ""
-					}
-				}
-			]
-		}
-	]
-}
-const flatHistory = historyDataMock.data.flatMap(year => year.history);
+const { locale } = useI18n()
+//Загрузка данных для видео на главной и блок интро
+const aboutStore = useAboutStore()
+const { aboutHistoryData } = storeToRefs(aboutStore)
+await useAsyncData('aboutHistoryDataInit', () => aboutStore.fetchAboutHistory())
 
+const flatHistory = computed(() => {
+  const list = aboutHistoryData.value || []
+  
+  return list
+    .flatMap((group) => 
+      (group.history || []).map((item) => ({
+        ...item,
+        year: group.name,
+      }))
+    )
+    .toReversed()
+})
+
+const staticSeo = computed(() => {
+  const title = locale.value === 'ru'
+    ? 'История — Газпром-Медиа Холдин'
+    : 'History — Gazprom Media Holding'
+
+  const description = locale.value === 'ru'
+    ? 'История «Газпром-Медиа Холдинга» по годам. Основные вехи развития крупнейшего медиахолдинга России.'
+    : 'History of Gazprom-Media Holding, the largest media holding in Russia that has been contributing to the industry formation based on the best media and technology expertise for 25 years.'
+
+  return {
+    title,
+    description,
+    keywords: undefined,
+    ogTitle: title,
+    ogDescription: description,
+    twitterTitle: title
+  }
+})
+
+usePageSeo({
+  fallback: staticSeo
+})
 </script>
 
 <template>

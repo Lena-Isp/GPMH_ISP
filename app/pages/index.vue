@@ -10,6 +10,7 @@ await useAsyncData('initialNewsSlider', () => newsStore.fetchInitialSlider())
 //данные для аккардеона из стора
 const partnerStore = usePartnerStore()
 const { categoriesWithAssets } = storeToRefs(partnerStore)
+usePageSeo({seo: computed(() => homePageData.value?.seo)})
 </script>
 
 <template>

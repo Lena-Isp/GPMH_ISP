@@ -86,20 +86,20 @@ onUnmounted(() => {
             :variant="[$typographyVariant.T_H3_40_MOB, $typographyVariant.T_H3_60]"
             :font="$font.MAREGRAPHE_REGULAR"
             :color="$color.WHITE"
-          >{{ item.id }}</Text>
+          >{{ item.year }}</Text>
         </div>
         <div class="history-card__text">
           <Text
             :variant="[$typographyVariant.T_NORMAL_18_MOB, $typographyVariant.T_NORMAL_24]"
             :font="$font.TTSMALLS_REGULAR"
             :color="$color.WHITE"
-          >{{ item.name }}</Text>
+          >{{ item?.name }}</Text>
         </div>
       </div>
       <div class="history-card__right">
         <picture>
-          <source :srcset="item.imageWebp" type="image/webp">
-          <img :src="item.image" alt="Описание" width="100%" height="100%" loading="lazy">
+          <source :srcset="item?.image_webp" type="image/webp">
+          <img :src="item?.image" class="history-card__right-img" :alt="item?.image_alt" width="100%" height="100%" loading="lazy">
         </picture>
       </div>
     </div>
@@ -236,4 +236,11 @@ $top-mob: 40;
     height: 100vh;
   }
 }
+
+.history-card__right-img {
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+
 </style>

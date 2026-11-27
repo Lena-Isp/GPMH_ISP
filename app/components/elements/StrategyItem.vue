@@ -37,12 +37,11 @@
 <style lang="scss" scoped>
 .strategy-item__number {
   width: 100%;
-  padding: em(30) 0 em(30) em(10);
-  height: em(270);
+  padding: em(30) em(30) em(30) em(10);
+  min-height: em(270);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: auto;
   border-bottom: 1px solid rgba(#939393, .5);
   &:after {
     content: "";
@@ -73,16 +72,17 @@
   @include mq('desktop') {
     display: block;
     width: calc(100% / 3);
+    height: em(460);
     border-bottom: 1px solid rgba(#939393, .5);
-    padding: em(20) 0 em(60) em(30);
+    padding: em(30) em(30) em(40) em(30);
     position: relative;
   }
 }
 
 .strategy-item__top {
-  padding-bottom: em(92);
+  padding-bottom: em(30);
   @include mq('desktop') {
-    padding-bottom: em(140);
+    padding-bottom: em(40);
     transition: color .5s;
   }
 }

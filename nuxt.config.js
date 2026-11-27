@@ -1,4 +1,3 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2026-02-26',
    yandexMaps: {
@@ -6,8 +5,19 @@ export default defineNuxtConfig({
     lang: 'ru_RU',
   },
 
+  runtimeConfig: {
+    appVersion: '2.0',
+    public: {
+      baseUrl: process.env.BASE_URL
+    }
+  },
+
   future: {
     compatibilityVersion: 4 // Включение структуры Nuxt 4
+  },
+
+  features: {
+    inlineStyles: true,
   },
 
   devtools: {
@@ -23,10 +33,6 @@ export default defineNuxtConfig({
   },
 
   css: [
-    'swiper/css',
-    'swiper/css/navigation',
-    'swiper/css/pagination',
-    'swiper/css/autoplay',
     '@/assets/scss/app.scss',
   ],
 
@@ -70,7 +76,7 @@ export default defineNuxtConfig({
     "~/components",
   ],
 
-  modules: ["@nuxtjs/i18n", "@nuxt/icon", "@nuxt/image", '@pinia/nuxt', 'vue-yandex-maps/nuxt'],
+  modules: ["@nuxtjs/i18n", "@nuxt/icon", "@nuxt/image", '@pinia/nuxt', 'vue-yandex-maps/nuxt', "nuxt-svgo"],
 
   i18n: {
     baseUrl: "https://www.gazprom-media.com",
@@ -98,18 +104,19 @@ export default defineNuxtConfig({
     },
   },
   
-  icon: {
-    customCollections: [
-      {
-        prefix: 'icons',
-        dir: './app/assets/icons',
-      },
-    ],
-  },
   image: {
     domains: ['https://www.gazprom-media.com'],
     alias: {
       server: 'https://www.gazprom-media.com'
     }
+  },
+
+  svgo: {
+    autoImportPath: './assets/icons',
+    componentPrefix: 'svgo',
+    defaultImport: 'component',
+    svgoConfig: {
+      plugins: [{ name: 'preset-default' }],
+    },
   },
 })

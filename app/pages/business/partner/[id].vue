@@ -49,6 +49,8 @@ if (error.value) {
 }
 
 onMounted(scrollToHash)
+
+usePageSeo({seo: computed(() => currentPartners?.value?.seo)})
 </script>
 
 <template>

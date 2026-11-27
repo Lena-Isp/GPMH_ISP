@@ -68,8 +68,7 @@ const scrollToCard = (id) => {
                 :font="$font.TTSMALLS_REGULAR"
                 :color="$color.WHITE"
               >
-                <!-- Изменено на item.id (или item.name), так как image_alt — плохой тон для навигации -->
-                {{ item.id || item.image_alt }}
+                {{ item.year || item.image_alt }}
               </Text>
             </div>
           </div>

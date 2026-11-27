@@ -158,11 +158,11 @@
   width: calc(50% - em(15));
   display: flex;
   flex-direction: column;
-  gap: em(10);
+  //gap: em(10);
   @include mq('desktop') {
     width: auto;
     margin-right: 8.2%;
-    gap: em(20);
+    //gap: em(20);
   }
 } 
 

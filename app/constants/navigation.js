@@ -17,15 +17,15 @@ export const NAVIGATION = [
   },
   { id: 3, name: 'menu.media', link: '/media', },
   { id: 4, name: 'menu.contacts', link: '/contacts' },
-  { 
-    id: 5, 
-    name: 'menu.ui', 
-    link: '/ui', 
-    channels: [
-      { id: 51, name: 'menu.uiFonts', link: '/ui/fonts', static: true },
-      { id: 52, name: 'menu.uiTokens', link: '/ui/tokens', static: true },
-      { id: 53, name: 'menu.uiElements', link: '/ui/elements', static: true },
-      { id: 54, name: 'menu.uiWidgets', link: '/ui/widgets', static: true },
-    ]
-  }
+  // { 
+  //   id: 5, 
+  //   name: 'menu.ui', 
+  //   link: '/ui', 
+  //   channels: [
+  //     { id: 51, name: 'menu.uiFonts', link: '/ui/fonts', static: true },
+  //     { id: 52, name: 'menu.uiTokens', link: '/ui/tokens', static: true },
+  //     { id: 53, name: 'menu.uiElements', link: '/ui/elements', static: true },
+  //     { id: 54, name: 'menu.uiWidgets', link: '/ui/widgets', static: true },
+  //   ]
+  // }
 ]

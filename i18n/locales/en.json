@@ -35,7 +35,8 @@
     "newsLink": "All news", 
     "questions": "Questions and answers",
     "buttonOpen": "Expand", 
-    "buttonClose": "Close"
+    "buttonClose": "Close",
+    "play": "Watch"
   },
   "history": {
     "name": "History"
@@ -74,5 +75,11 @@
   "footer": {
     "privacy": "Personal Data Processing Policy",
     "copyright": "JSC «Gazprom-Media Holding» All rights reserved"
+  }, 
+  "tech": {
+    "error404text": "The page you requested is not available on the site. It may have been deleted or moved. Try going to the {0} or check the address you typed.",
+    "error500text": "An unexpected situation occurred when the server tried to execute the request.",
+    "error404link": "home page",
+    "pageError": "Page not found"
   }
 }

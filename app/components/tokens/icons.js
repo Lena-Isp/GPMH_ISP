@@ -29,6 +29,7 @@ export const iconName = {
   STOP: "stop",
   LOGO_RU: "logo-ru",
   LOGO_EN: "logo-en",
+  ERROR: "error",
 };
 
 export const iconSize = {

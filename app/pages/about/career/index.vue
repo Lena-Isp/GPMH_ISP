@@ -1,5 +1,6 @@
 <script setup>//Загрузка данных
 const careerStore = useCareerStore()
+const { locale } = useI18n()
 const { careerData, faqsData, careerNewsData } = storeToRefs(careerStore)
 await useAsyncData('careerDataInit', () => careerStore.fetchCareer())
 await useAsyncData('fetchDataInit', () => careerStore.fetchFaqs())
@@ -11,6 +12,7 @@ const isPlaying = false
 const startVideo = () => {
   video.value?.play()
 }
+
 const pauseVideo = () => {
   video.value?.pause()
 }
@@ -18,6 +20,29 @@ const pauseVideo = () => {
 const closeVideo = () => {
   video.value?.reset()
 }
+
+const staticSeo = computed(() => {
+  const title = locale.value === 'ru'
+    ? 'Карьера — Газпром-Медиа Холдинг'
+    : 'Career — Gazprom Media Holding'
+
+  const description = locale.value === 'ru'
+    ? 'Карьера в «Газпром-Медиа Холдинге». Это объединение профессионалов, которые создают будущее медиа-технологий в России. Присоединяйтесь!'
+    : 'Career in Gazprom-Media Holding, the largest media holding in Russia that has been contributing to the industry formation based on the best media and technology expertise for 25 years.'
+
+  return {
+    title,
+    description,
+    keywords: undefined,
+    ogTitle: title,
+    ogDescription: description,
+    twitterTitle: title
+  }
+})
+
+usePageSeo({
+  fallback: staticSeo
+})
 
 </script>
 
@@ -27,7 +52,7 @@ const closeVideo = () => {
     <!-- Видео -->
     <div class="page-career__video container-full-under-header">
       <video autoplay muted loop playsinline class="page-career__bg-video">
-        <source :src="careerData?.header_video" type="video/mp4">
+        <source :src="careerData.header_video" type="video/mp4">
       </video>
       <div class="page-career__header">
         <Text
@@ -70,10 +95,10 @@ const closeVideo = () => {
         @click="startVideo"
       >
         <Text
-          :variant="[$typographyVariant.T_SMALL_16_MOB, $typographyVariant.T_SMALL_16_MOB]"
-          :font="$font.MAREGRAPHE_REGULAR"
+          :variant="[$typographyVariant.T_SMALL_16_MOB, $typographyVariant.T_SMALL_20]"
+          :font="$font.TTSMALLS_REGULAR"
           :color="$color.WHITE"
-        >Смотреть</Text>
+        >{{ $t('career.play') }}</Text>
       </button>
       <button
         v-else
@@ -190,18 +215,20 @@ const closeVideo = () => {
   }
 
   .page-career__header {
-    margin-top: em(91);
+    margin-top: em(62);
     padding-top: em(60);
     position: absolute;
     width: 100%;
     top: 0;
     left: em(10);
     @include mq('desktop') {
+      margin-top: em(91);
+      padding-top: em(88);
       left: em(30);
     }
   }
 
-  .page-career__intro{
+  .page-career__intro {
     margin-top: em(80);
     margin-bottom: em(100);
     @include mq('desktop') {
@@ -243,7 +270,7 @@ const closeVideo = () => {
     margin-bottom: em(100);
     @include mq('desktop') {
       margin-top: em(100);
-      padding-bottom: em(150);
+      padding-bottom: em(160);
       margin-bottom: em(150);
     }
   }
@@ -277,10 +304,14 @@ const closeVideo = () => {
     left: 50%;
     transform: translateX(-50%) translateY(-50%);
     z-index: 1;
-    width: em(200);
-    height: em(200);
-    border: 2px solid var(--color-WHITE_LINE);
+    width: em(100);
+    height: em(100);
+    border: 1px solid var(--color-WHITE);
     border-radius: 50%;
+    @include mq('desktop') {
+      width: em(200);
+      height: em(200);
+    }
   }
 
   .page-career__video-close {
@@ -292,10 +323,10 @@ const closeVideo = () => {
   }
   
   .page-career__questions-collapse {
-    margin-top: em(100);
+    margin-top: em(60);
     margin-bottom: em(100);
     @include mq('desktop') {
-      margin-top: em(100);
+      margin-top: em(140);
       margin-bottom: em(150);
     }
   }
@@ -303,7 +334,7 @@ const closeVideo = () => {
   .page-career__news-header {
     display: flex;
     justify-content: space-between;
-    margin-bottom: em(120);
+    margin-bottom: em(60);
     @include mq('desktop') {
       margin-bottom: em(140);
     }
@@ -317,13 +348,17 @@ const closeVideo = () => {
 
   .page-career__news-items {
     width: 100%;
+    border-bottom: 1px solid var(--color-GRAY_LINE);
+    margin-bottom: em(60);
     @include mq('desktop') {
       width: calc((100% - em(60)) / 3);
+    border-bottom: 0;
+    margin-bottom: 0;
     }
   }
 
   .page-career__next {
-    margin-top: em(100);
+    margin-top: em(60);
     @include mq('desktop') {
       border-top: 1px solid var(--color-GRAY_LINE);
       margin-top: 0;
@@ -340,6 +375,7 @@ const closeVideo = () => {
     display: block;
     @include mq('desktop') {
       display: none;
+      margin-top: 0;
     }
   }
 

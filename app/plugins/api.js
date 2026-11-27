@@ -1,10 +1,11 @@
 export default defineNuxtPlugin((nuxtApp) => {
   const i18n = nuxtApp.$i18n
+  const config = useRuntimeConfig()
 
   const api = $fetch.create({
-    baseURL: 'https://www.gazprom-media.com/api',
-    //baseURL: 'https://backend-dev-gpmh.umaws.ru/api',
+    baseURL: `${config.public.baseUrl}/api`,
     //baseURL: '/api',
+    //baseURL: '/proxy-api',
 
     onRequest({ options }) {
       const currentLocale = i18n.locale.value || 'ru'

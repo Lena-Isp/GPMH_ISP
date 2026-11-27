@@ -107,15 +107,14 @@ const autoplayDelay = computed(() => {
   return 3000
 })
 
-// Длительность анимации буллета с учётом мобильной адаптации
+// Длительность анимации буллета
 const bulletAnimationDuration = computed(() => {
   if (!autoplayDelay.value) return 100 // fallback, если автоплей выключен
 
   const paginationGroup = props.slidesPerGroup || 1
   const actualGroup = actualSlidesPerGroup.value || 1
 
-  // Если фактическая группа меньше группы пагинации (мобильный режим),
-  // то буллет активен дольше -> умножаем на количество слайдов в группе
+  // Если фактическая группа меньше группы пагинации (мобильный режим), то буллет активен дольше -> умножаем на количество слайдов в группе
   if (actualGroup < paginationGroup) {
     return autoplayDelay.value * paginationGroup
   }

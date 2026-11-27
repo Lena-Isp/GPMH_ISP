@@ -44,6 +44,29 @@
       style: computed(() => isModal.value ? 'overflow: hidden' : '')
     }
   })
+  
+  const staticSeo = computed(() => {
+  const title = locale.value === 'ru'
+    ? 'Новости — Газпром-Медиа Холдинг'
+    : 'News — Gazprom Media Holding'
+
+  const description = locale.value === 'ru'
+    ? 'Новости холдинга «Газпром-Медиа». Будьте в курсе последних событий крупнейшего медиахолдинга России!'
+    : 'News of Gazprom Media Holding'
+
+  return {
+    title,
+    description,
+    keywords: undefined,
+    ogTitle: title,
+    ogDescription: description,
+    twitterTitle: title
+  }
+})
+
+usePageSeo({
+  fallback: staticSeo
+})
 </script>
 
 <template>
@@ -54,7 +77,7 @@
       :variant="[$typographyVariant.T_H1_55_MOB, $typographyVariant.T_H1_150]"
       :font="$font.MAREGRAPHE_REGULAR"
       :color="$color.WHITE"
-    >Новости </Text>
+    >Новости</Text>
   </div>
 
   <div class="news-filter">

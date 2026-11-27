@@ -6,18 +6,17 @@
 
 <template>
   <div class="about-nav">
-    <div class="about-nav__item"
+    <NuxtLinkLocale class="about-nav__item"
       v-for="(item, index) in aboutChannels"
       :key="index"
+      :to="item.link"
+      :target="item.external ? '_blank' : undefined"
+      :rel="item.external ? 'noopener noreferrer' : undefined"
     >
       <Text
         class="about-nav__title"
-        tag="NuxtLinkLocale"
         :variant="[$typographyVariant.T_NORMAL_20_MOB, $typographyVariant.T_BIG_36 ]"
         :font="$font.TTSMALLS_REGULAR"
-        :to="item.link"
-        :target="item.external ? '_blank' : undefined"
-        :rel="item.external ? 'noopener noreferrer' : undefined"
       >{{ $t(item.name) }}</Text>
 
       <IconSvg
@@ -26,7 +25,7 @@
         :size="[$iconSize.NEW_MEDIUM_MOB, $iconSize.LARGE]"
         :color="$color.WHITE"
       />
-    </div>
+    </NuxtLinkLocale>
   </div>
 </template>
 

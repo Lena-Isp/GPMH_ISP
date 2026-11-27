@@ -55,7 +55,6 @@ const fullItems = computed(() => {
           "
     >
       <Text
-        tag="span"
         :variant="[$typographyVariant.T_BIG_24_MOB, $typographyVariant.T_BIG_36]"
         :font="$font.TTSMALLS_REGULAR"
         :color="$color.WHITE"
@@ -68,7 +67,12 @@ const fullItems = computed(() => {
         class="grid-item__icon" 
         v-if="variant == 'bg'"
       />
-      <img :src="value.logo" alt="" v-else />
+      <img
+        v-else
+        :src="value.logo"
+        :alt="value.logo_alt || value.name"
+      />
+      <!--<img :src="value.logo_webp" :alt="value.logo_alt" v-else />-->
     </NuxtLink>
   </div>
 </template>

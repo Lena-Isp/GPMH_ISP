@@ -167,7 +167,6 @@ onUnmounted(() => {
     @click="goNext"
   >
     <Text
-      tag="span"
       :variant="[$typographyVariant.T_BIG_24_MOB, $typographyVariant.T_NORMAL_24]"
       :font="$font.TTSMALLS_REGULAR"
       :color="$color.WHITE"

@@ -1,5 +1,7 @@
 <script setup>
 const route = useRoute();
+const { locale } = useI18n()
+
 const partnerStore = usePartnerStore()
 
 const currentHash = computed(() => route?.hash?.slice(1))
@@ -13,6 +15,29 @@ const currentCategory = computed(() => {
 
 const modalState = computed(() => {
   return !!currentCategory.value 
+})
+
+const staticSeo = computed(() => {
+  const title = locale.value === 'ru'
+    ? 'Активы  — Газпром-Медиа Холдинг'
+    : 'Holding assets — Gazprom Media Holding'
+
+  const description = locale.value === 'ru'
+    ? 'Активы холдинга «Газпром-Медиа» — крупнейшего медиахолдинга России: телевидение, цифровые платформы и технологии, производство и дистрибуция контента, продюсерский центр, радио и другие активы.'
+    : 'Holding assets of Gazprom Media Holding: television, digital platforms and technologies, content production and distribution, production center, radio, advertising and marketing, other assets'
+
+  return {
+    title,
+    description,
+    keywords: undefined,
+    ogTitle: title,
+    ogDescription: description,
+    twitterTitle: title
+  }
+})
+
+usePageSeo({
+  fallback: staticSeo
 })
 
 useHead({

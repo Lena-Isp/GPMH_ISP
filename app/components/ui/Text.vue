@@ -25,6 +25,7 @@ const props = defineProps({
     v-if="tag === 'NuxtLinkLocale'"
     :to="to"
     :class="variant"
+    v-bind="$attrs"
     :style="{
       color: color,
       'font-family': font,

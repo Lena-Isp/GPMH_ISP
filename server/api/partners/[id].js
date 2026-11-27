@@ -457,7 +457,6 @@ const data =  {
           "partner_logo_hover_webp": "https://www.gazprom-media.com/storage/uploads/partner/logo_hover/0/8/256/8256/bd7ff8ff598cee734440d9ca87a6593c-webp.webp"
       }
   ],
-  "channels": [],
   "seo": {
       "title": "ТНТ — Газпром-Медиа Холдинг",
       "description": "ТНТ. Актив холдинга «Газпром-Медиа»",

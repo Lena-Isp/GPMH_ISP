@@ -7,6 +7,8 @@
   />
 -->
 <script setup>
+import { computed, resolveComponent } from 'vue'
+
 const props = defineProps({
   name: {
     type: String,
@@ -16,15 +18,23 @@ const props = defineProps({
   size: [Array, String],
 });
 
+
+const iconComponent = computed(() => {
+  const pascalName = props.name
+    .split('-')
+    .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('')
+  return resolveComponent(`Svgo${pascalName}`)
+})
+
 </script>
 
 <template>
-  <Icon
-    :name="`icons:${name}`"
+  <component
+    :is="iconComponent"
     :class="[size || 'large--mob']"
     :style="{ color: color || $color.C_2101 }"
-    mode="svg"
-    size="100%"
+    :fontControlled="false"
   />
 </template>
 

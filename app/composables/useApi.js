@@ -14,7 +14,7 @@ export function useApi() {
       onResponse({ response }) {
         meta.status = response.status
 
-        // Не теряем пользовательский onResponse, если он передан
+        //пользовательский onResponse, если он передан
         onResponse?.({ response })
       },
     })
@@ -30,7 +30,7 @@ export function useApi() {
       }
     }
 
-    // Если сервер вернул массив напрямую
+    // Если сервер вернул массив
     if (Array.isArray(responseData)) {
       return {
         data: responseData,
