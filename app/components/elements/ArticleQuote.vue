@@ -43,13 +43,14 @@ const img = computed(() => props.sectionData?.config?.img ?? null)
   padding: em(30) 0 0;
   border-bottom: 0;
   padding-bottom: 0;
+  border-top: 1px solid var(--color-C_285);
   @include mq('desktop') {
     display: flex;
     margin-top: em(100);
     padding: em(60) 0;
+    position: relative;
     border-bottom: 1px solid var(--color-C_285);
     border-top: 1px solid var(--color-C_285);
-    position: relative;
   }
   & + .article-quote {
     margin-top: em(0);
@@ -158,18 +159,18 @@ const img = computed(() => props.sectionData?.config?.img ?? null)
 
 .article-quote__autor {
   left: 0;
-  position: static;
-  border-top: 1px solid var(--color-GRAY);
   padding-top: em(30);
   margin-top: em(30);
-  max-width: none;
   width: 100%;
-  font-family: var(--font-ttsmalls-medium);
+  border-top: 1px solid var(--color-C_285);
   @include mq('desktop') {
+    padding-top: 0;
+    margin-top: 0;
     max-width: em(340);
     position: absolute;
-    left: em(-630);
+    left: -51%;
     top: 0;
+    border-top: 0;
   }
   span {
     display: block;

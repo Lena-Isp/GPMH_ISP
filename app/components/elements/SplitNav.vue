@@ -16,7 +16,6 @@ const props = defineProps({
       <NuxtLinkLocale
         class="split-nav__item split-nav__item--left" 
         :to="linkPrev"
-        @click="console.log('вверх')"  
       >
         <Text
           :variant="[$typographyVariant.T_SMALL_16_MOB, $typographyVariant.T_SMALL_20]"
@@ -37,7 +36,6 @@ const props = defineProps({
       <NuxtLinkLocale  
         class="split-nav__item split-nav__item--right"
         :to="linkNext"
-        @click="console.log('вверх')"  
       >
         <Text
           :variant="[$typographyVariant.T_SMALL_16_MOB, $typographyVariant.T_SMALL_20]"

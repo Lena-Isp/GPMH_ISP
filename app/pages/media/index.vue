@@ -139,7 +139,7 @@ usePageSeo({
 
   <div class="news-next container-full">
     <PaginationPage 
-      :text="$t('contacts.name')"
+      :text="$t('media.next')"
       :link="`/${$i18n.locale}/contacts`"
     />
   </div>

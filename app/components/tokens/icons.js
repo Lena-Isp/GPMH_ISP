@@ -52,7 +52,7 @@ export const iconSize = {
   SMALL_PREV: "small-prev", //20*10
   MEDIUM_SEARCH: "medium-search", //30*30
   LOGO_SIZE: "logo-size", //216*auto (для десктопного меню)
-  UP_BUTTON: "up-button", //60x60
+  FOOTER_BUTTON: "footer-button", //60x60
   //NEW_DESIGN
   NEW_MEDIUM_MOB: "new-medium--mob", //32*32
   NEW_MEDIUM: "new-medium", //32*32

@@ -12,6 +12,8 @@ const props = defineProps({
 const modules = [Autoplay]
 const swiperInstance = ref(null)
 
+const slides = computed(() => props.sectionData?.config?.slider?.slides || [])
+
 // Реактивный индекс активного слайда
 const activeIndex = ref(0)
 
@@ -50,40 +52,53 @@ defineExpose({
 </script>
 
 <template>
-  <ClientOnly>
-    <Swiper
-      :modules="modules"
-      :slides-per-view="1"
-      :autoplay="false"
-      :loop="true"
-      @swiper="onSwiperInit"
-      @slideChange="onSlideChange"
-      class="article-slider"
-    >     
-      <SwiperSlide v-for="(slide, idx) in sectionData?.config?.slider?.slides" :key="slide.id || idx">
-        <div class="article-slider__content">
-          <picture>
-            <source :srcset="slide?.image_webp" type="image/webp">
-            <img :src="slide?.image" :alt="slide?.preview_image" class="article-slider__img" width="100%" height="100%">
-          </picture>
-        </div>
-      </SwiperSlide>
-    </Swiper>
-    <div class="article-slider__pagination" role="tablist">
-      <PaginationNumber
-        :numbCurrent="activeIndex + 1"
-        :numbAll="countAll"
-        :prev="goPrev"
-        :next="goNext"
-      />
-    </div>
-  </ClientOnly>
+  <div class="article-slider">
+      <Swiper
+        :modules="modules"
+        :slides-per-view="1"
+        :autoplay="true"
+        :loop="true"
+        @swiper="onSwiperInit"
+        @slideChange="onSlideChange"
+        class="article-slider__block"
+      >     
+        <SwiperSlide v-for="(slide, idx) in slides" :key="slide.id || idx">
+          <div class="article-slider__content">
+            <picture>
+              <source :srcset="slide?.image_webp" type="image/webp">
+              <img :src="slide?.image" :alt="slide?.preview_image" class="article-slider__img" loading="lazy">
+            </picture>
+          </div>
+        </SwiperSlide>
+      </Swiper>
+      <div 
+        v-if="slides.length > 1"
+        class="article-slider__pagination" 
+        role="tablist"
+      >
+        <PaginationNumber
+          :numbCurrent="activeIndex + 1"
+          :numbAll="countAll"
+          :prev="goPrev"
+          :next="goNext"
+        />
+      </div>
+  </div>
 </template>
 
-<style lang="scss">
+<style lang="scss" scoped>
+.article-slider {
+  margin-top: em(60);
+  @include mq('desktop') {
+    margin-top: em(100);
+  }
+}
 .article-slider__content {
-  height: em(770);
+  height: 68vw;
   position: relative;
+  @include mq('desktop') {
+    height: em(770);
+  }
 }
 
 .article-slider__img {
@@ -98,7 +113,14 @@ defineExpose({
 }
 
 .article-slider__pagination {
-  margin-top: em(60);
+  text-align: center;
+  margin-top: em(30);
+  display: flex;
+  justify-content: center;
+  @include mq('desktop') {
+    margin-top: em(60);
+    justify-content: flex-start;
+  }
 }
 
 </style>

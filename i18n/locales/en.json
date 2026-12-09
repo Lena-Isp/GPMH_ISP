@@ -12,6 +12,7 @@
     "mediaId": "NewsId",
     "contacts": "Contacts",
     "search": "Search",
+    "culture": "Culture",
     "ui": "ui",
     "uiFonts": "Fonts",
     "uiTokens": "Tokens",
@@ -48,18 +49,27 @@
     "header": "Holding assets"
   },
   "partnerId": {
-    "name": "Page - Holding assets",
-    "back": "Back to assets"
+    "back": "Back to assets",
+    "news": "News",
+    "allNews": "All news",
+    "chanels": "Thematic channels"
   },
   "contacts": {
-    "name": "Contacts"
+    "title": "Contacts",
+    "address": "Address",
+    "press_service": "Press-service",
+    "phone": "Phone",
+    "fax": "Fax",
+    "lookonmap":"Look on the map",
+    "linksTitle": "Social networks"
   },
   "media": {
-    "name": "Page - Media"
+    "next": "Contacts"
   },
   "mediaId": {
-    "name": "Page - MediaId",
-    "back": "Back to news"
+    "back": "Back to news", 
+    "pervious": "Previous news",
+    "next": "Next news"
   },
   "search": {
     "name": "Page - Search"
@@ -81,5 +91,8 @@
     "error500text": "An unexpected situation occurred when the server tried to execute the request.",
     "error404link": "home page",
     "pageError": "Page not found"
+  },
+  "culture": {
+    "header": "Cultural code"
   }
 }

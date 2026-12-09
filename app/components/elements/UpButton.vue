@@ -33,8 +33,8 @@ onUnmounted(() => window.removeEventListener('scroll', updateVisibility))
     @click="moveUp"
   >
     <IconSvg
-      :name="$iconName.ARROW_TOP" 
-      :size="[$iconSize.MEDIUM_MOB, $iconSize.UP_BUTTON]"
+      :name="$iconName.ARROW_UP" 
+      :size="[$iconSize.MEDIUM_MOB, $iconSize.FOOTER_BUTTON]"
       :color="$color.WHITE"
     />
   </div>
@@ -53,6 +53,9 @@ onUnmounted(() => window.removeEventListener('scroll', updateVisibility))
     }
     &--visible {
       opacity: 1;
+    }
+    svg {
+      transform: rotate(-45deg);
     }
   }
 </style>

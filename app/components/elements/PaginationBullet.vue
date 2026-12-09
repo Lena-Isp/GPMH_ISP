@@ -55,7 +55,7 @@ const props = defineProps({
 
   &:hover::before {  
     @include mq('desktop') {
-      transform: translateY(50%) scaleY(10); // расширение вверх и вниз
+      transform: translateY(50%) scaleY(10);
     }
   }
 

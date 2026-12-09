@@ -4,6 +4,10 @@ const props = defineProps({
     type: Boolean,
     default: true
   },
+  tags: {
+    type: Array,
+    default: []
+  },
 });
 
 const networksNew = [
@@ -21,15 +25,31 @@ const networksNew = [
     </div>
     <!--Блок с тегами и второй соцсетью-->
     <template v-if="visibleBottom">
-      <div class="container-split__bottom-tags">
-        <span class="container-split__text">
-          {{ $t('containerSplit.tags') }}
-        </span>
-        Партнерство
+      <div class="container-split__bottom-tags" v-if="tags?.length > 0" >
+        <div class="container-split__text">
+          <Text
+            :variant="[$typographyVariant.T_NORMAL_18_MOB, $typographyVariant.T_NORMAL_24]"
+            :font="$font.TTSMALLS_REGULAR"
+            :color="$color.GRAY"
+          > {{$t('containerSplit.tags')}} </Text>
+        </div>
+          <Text
+            tag="NuxtLinkLocale"
+            v-for="(item, index) in tags"
+            :key="item?.id || index"
+            :to="`/media/?filter%5Btag_id%5D%5B0%5D=${item?.id}`"
+            :variant="[$typographyVariant.T_NORMAL_18_MOB, $typographyVariant.T_NORMAL_24]"
+            :font="$font.TTSMALLS_REGULAR"
+          >{{index == tags?.length - 1 ? item.name : `${item.name},\u00A0`}}</Text>
+
       </div>
       <div class="container-split__bottom-soc">
         <span class="container-split__text">
-          {{ $t('containerSplit.soc') }}
+          <Text
+            :variant="[$typographyVariant.T_NORMAL_18_MOB, $typographyVariant.T_NORMAL_24]"
+            :font="$font.TTSMALLS_REGULAR"
+            :color="$color.GRAY"
+          > {{$t('containerSplit.soc')}} </Text>
         </span>
         <SocialList
           :socials="networksNew"
@@ -50,13 +70,17 @@ const networksNew = [
 .container-split {
   display: flex;
   flex-direction: column;
+  margin-top: em(80);
   @include mq('desktop') {
     flex-direction: row-reverse;
     flex-wrap: wrap;
     margin-top: em(90);
   }
   &--news {
-    margin-top: em(180);
+    margin-top: em(60);
+    @include mq('desktop') {
+      margin-top: em(180);
+    }
   }
 }
 
@@ -90,9 +114,11 @@ const networksNew = [
   padding: em(40) 0 em(60) 0;
   border-top: 1px solid var(--color-GRAY_LINE);
   border-bottom: 1px solid var(--color-GRAY_LINE);
+  margin-top: em(60);
   @include mq('desktop') {
     position: relative;
     padding: em(60) 0 em(60) 0;
+    margin-top: em(100);
   }
 }
 
@@ -116,4 +142,5 @@ const networksNew = [
     }
   }
 }
+
 </style>

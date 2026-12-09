@@ -137,14 +137,7 @@ defineExpose({
       @error="onError"
     />
 
-    <img
-      v-if="showPoster && poster"
-      class="app-video__poster"
-      :src="poster"
-      alt=""
-    />
-
-    <picture>
+    <picture v-if="showPoster && poster">
       <source 
         media="(min-width:1920px)" 
         srcset="/video/bg-video-career_2x.webp" type="image/webp">
@@ -159,7 +152,6 @@ defineExpose({
         srcset="/video/bg-video-career_desc.png">
       <source srcset="/video/bg-video-career_mob.webp" type="image/webp">
       <img 
-        v-if="showPoster && poster"
         class="app-video__poster"
         :src="poster"
         alt="изображение для видео" 
@@ -198,6 +190,7 @@ defineExpose({
       width: 100%;
       height: 100%;
       object-fit: cover;
+      aspect-ratio: 16 / 9;
     }
 
     &__poster {
@@ -207,6 +200,7 @@ defineExpose({
       height: 100%;
       object-fit: cover;
       display: block;
+      aspect-ratio: 16 / 9;
     }
   }
 </style>

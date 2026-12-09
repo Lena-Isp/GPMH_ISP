@@ -20,7 +20,7 @@ const previewText = computed(() => {
 </script>
 
 <template>
-  <div class="article-rutube">
+  <div class="article-rutube" v-if="sectionData">
     <iframe  
       :src="videoRutube"
       class="article-rutube__video"
@@ -29,7 +29,7 @@ const previewText = computed(() => {
       mozallowfullscreen 
       allowFullScreen
     ></iframe>  
-    <div class="article-rutube__text" v-if="PreviewText">
+    <div class="article-rutube__text" v-if="previewText">
       <Text
         :variant="[$typographyVariant.T_NORMAL_18_MOB, $typographyVariant.T_NORMAL_24]"
         :font="$font.TTSMALLS_REGULAR"
@@ -54,7 +54,9 @@ const previewText = computed(() => {
   }
 
   .article-rutube__text {
-    margin-top: em(40);
-    max-width: em(730);
+    margin-top: em(30);
+    @include mq('desktop') {
+      margin-top: em(40);
+    }
   }
 </style>

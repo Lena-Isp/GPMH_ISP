@@ -76,7 +76,7 @@ export default defineNuxtConfig({
     "~/components",
   ],
 
-  modules: ["@nuxtjs/i18n", "@nuxt/icon", "@nuxt/image", '@pinia/nuxt', 'vue-yandex-maps/nuxt', "nuxt-svgo"],
+  modules: ["@nuxtjs/i18n", "@nuxt/image", '@pinia/nuxt', 'vue-yandex-maps/nuxt', "nuxt-svgo"],
 
   i18n: {
     baseUrl: "https://www.gazprom-media.com",
@@ -115,8 +115,7 @@ export default defineNuxtConfig({
     autoImportPath: './assets/icons',
     componentPrefix: 'svgo',
     defaultImport: 'component',
-    svgoConfig: {
-      plugins: [{ name: 'preset-default' }],
-    },
+    svgo: false,
   },
+
 })

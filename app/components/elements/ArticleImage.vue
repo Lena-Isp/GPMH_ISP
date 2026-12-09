@@ -1,4 +1,5 @@
 <script setup>
+const config = useRuntimeConfig()
 const props = defineProps({
   sectionData: {
     type: Object,
@@ -27,7 +28,7 @@ const previewText = computed(() => {
 
 <template>
   <div class="article-image">
-    <img class="article-image__picture" :src="process.env.API_URL + Image" :alt="PreviewText"/>
+    <img class="article-image__picture" :src="config?.public?.baseUrl + image" :alt="previewText"/>
     <div class="article-image__text" v-if="previewText">
       <Text
         :variant="[$typographyVariant.T_NORMAL_18_MOB, $typographyVariant.T_NORMAL_24]"

@@ -1,15 +1,18 @@
 <script setup>
-//Загрузка данных для видео на главной и блок интро
 const siteStore = useSiteStore()
-const { homePageData } = storeToRefs(siteStore)
-await useAsyncData('homepageDataInit', () => siteStore.fetchHomepage())
-// Загрузка данных для первых 12 новостей
 const newsStore = useNewsStore()
-const { newsListSlider } = storeToRefs(newsStore)
-await useAsyncData('initialNewsSlider', () => newsStore.fetchInitialSlider())
-//данные для аккардеона из стора
 const partnerStore = usePartnerStore()
+
+const { homePageData } = storeToRefs(siteStore)
+const { newsListSlider } = storeToRefs(newsStore)
 const { categoriesWithAssets } = storeToRefs(partnerStore)
+
+//Загрузка данных для видео на главной и блок интро
+await useAsyncData('homepageDataInit', () => siteStore.fetchHomepage())
+
+// Загрузка данных для первых 12 новостей
+await useAsyncData('initialNewsSlider', () => newsStore.fetchInitialSlider())
+
 usePageSeo({seo: computed(() => homePageData.value?.seo)})
 </script>
 

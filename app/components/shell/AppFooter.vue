@@ -16,7 +16,7 @@
   const columnNames = [
     ['menu.business', 'menu.media', 'menu.about'],               
     ['menu.aboutCsr', 'menu.aboutPriorities', 'menu.aboutHistory'],
-    ['menu.aboutCareer', 'menu.contacts', 'menu.ui']
+    ['menu.aboutCareer', 'menu.contacts', 'menu.culture', 'menu.ui']
   ]
 
   const flatNav = expandAboutChannels(NAVIGATION)

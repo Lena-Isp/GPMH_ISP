@@ -3,6 +3,9 @@ const route = useRoute();
 const { locale } = useI18n()
 
 const partnerStore = usePartnerStore()
+const siteStore = useSiteStore()
+const { partnerPageData } = storeToRefs(siteStore)
+await useAsyncData('partnerDataInit', () => siteStore.fetchPartner())
 
 const currentHash = computed(() => route?.hash?.slice(1))
 
@@ -52,7 +55,7 @@ useHead({
     <div class="page-business__background">
       <video autoplay="autoplay" playsinline="true" loop="loop" muted="muted" class="video-player__video">
         <source 
-          src="" 
+          :src="partnerPageData.media.video[0].src" 
           type="video/mp4"
         > 
       </video>

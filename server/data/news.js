@@ -7,11 +7,11 @@ export const mockNews = [
             slug: 'v-rutube-tech-rasskazali-o-skrytyx-riskax-razrabotki-s-pomoshhiu-ii',
             date: '2026-10-29',
             author: null,
-            preview: 'https://imgtext.ru/600x400.png?text=preview_png&bg=002864&color=ffffff&size=58',
-            preview_webp: 'https://imgtext.ru/600x400.webp?text=preview_webp&bg=002864&color=ffffff&size=40',
+            preview: 'https://imgtext.ru/1200x800.png?text=preview_png&bg=002864&color=ffffff&size=58',
+            preview_webp: 'https://imgtext.ru/1200x800.webp?text=preview_webp&bg=002864&color=ffffff&size=40',
             preview_alt: 'Волонтёры «Газпром-Медиа Холдинга» превью',
-            image: 'https://imgtext.ru/600x400.png?text=image_png&bg=002864&color=ffffff&size=58',
-            image_webp: 'https://imgtext.ru/600x400.webp?text=image_webp&bg=002864&color=ffffff&size=40',
+            image: 'https://imgtext.ru/1200x800.png?text=image_png&bg=002864&color=ffffff&size=58',
+            image_webp: 'https://imgtext.ru/1200x800.webp?text=image_webp&bg=002864&color=ffffff&size=40',
             image_alt: 'Волонтёры «Газпром-Медиа Холдинга» обложка',
             image_mobile: 'https://imgtext.ru/600x400.png?text=image_mobile&bg=002864&color=ffffff&size=40',
             thumb: 'https://imgtext.ru/600x400.png?text=thumb&bg=002864&color=ffffff&size=40',
@@ -20,14 +20,18 @@ export const mockNews = [
             gallery: [],
             files: [],
             video_gallery: [],
-            preview_title: '',
+            preview_title: 'тестовая новость подпись превью',
             partner_name: 'RUTUBE',
             last_news: [],
+            links: {
+                "previous": "ekspert-zukov-rasskazal-o-zashhite-ii-modelei-ot-kiberugroz",
+                "next": []
+            },
             created_at: '2026-10-29T08:31:39.000000Z',
             tags: [
                 {
-                id: 83,
-                name: 'RUTUBE'
+                    id: 83,
+                    name: 'RUTUBE'
                 }
             ],
             seo: {
@@ -62,6 +66,10 @@ export const mockNews = [
             "preview_title": "",
             "partner_name": null,
             "last_news": null,
+            "links": {
+                "previous": "v-rutube-tech-rasskazali-o-skrytyx-riskax-razrabotki-s-pomoshhiu-ii",
+                "next": "volontery-gazprom-media-xoldinga-podderzali-priiuty-dlia-zivotnyx-i-vysli-na-ekosubbotnik"
+            },
             "created_at": "2026-10-28T19:41:40.000000Z",
             "tags": [],
             "seo": {

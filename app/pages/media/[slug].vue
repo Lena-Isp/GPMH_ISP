@@ -38,7 +38,6 @@ if (error.value) {
 }
 </script>
 
-
 <template>
 <div class="news-page">
   <div class="news-page__button">
@@ -50,32 +49,32 @@ if (error.value) {
   </div>
   <div class="news-page__date">
     <Text
-      :variant="$typographyVariant.T_SMALL_20"
-      :font="$font.MAREGRAPHE_REGULAR"
+      :variant="[$typographyVariant.T_SMALL_16_MOB, $typographyVariant.T_SMALL_20]"
+      :font="$font.TTSMALLS_REGULAR"
       :color="$color.GRAY"
     >{{ getFormatted(currentArticle?.date) }}</Text>
   </div>
   <div class="news-page__header">
     <Text
-      tag="h3"
+      tag="h1"
       :variant="$typographyVariant.T_H3_60"
       :font="$font.MAREGRAPHE_REGULAR"
     >{{ currentArticle?.name }}</Text>
   </div>
 
-  <ContainerSplit>
+  <ContainerSplit :tags="currentArticle.tags">
     <!--справа блок-->
     <template #content>
       <!--Картинка-->
       <picture>
         <source :srcset="currentArticle?.preview_webp" type="image/webp">
-        <img :src="currentArticle?.preview" :alt="currentArticle?.preview_alt" class="img" fetchpriority="high" width="100%" height="100%">
+        <img :src="currentArticle?.preview" :alt="currentArticle?.preview_alt" class="news-page__preview" fetchpriority="high" width="100%" height="100%">
       </picture>
       <!--Превью текст-->
       <Text
-        tag="span"
-        :variant="$typographyVariant.T_BIG_36"
+        :variant="[$typographyVariant.T_SMALL_16_MOB, $typographyVariant.T_NORMAL_24]"
         :font="$font.TTSMALLS_REGULAR"
+        :color="$color.GRAY"
       >{{ currentArticle?.preview_title }}</Text>
 
       <!--основные блоки из админки-->
@@ -83,8 +82,9 @@ if (error.value) {
         v-for="(section, idx) in currentArticle?.sections"
         :key="idx"
         :is="getArticleComponent(section.type)"
-        :section-data="section" 
+        :section-data="section"
       />
+      <!--end основные блоки из админки-->
     </template>
 
     <!--нижний блок-->
@@ -95,12 +95,12 @@ if (error.value) {
       />
     </template>
   </ContainerSplit>
-  <br /><br />
   <SplitNav
-    textPrev="Предыдущая новость" 
-    textNext="Следующая новость" 
-    :linkPrev="`/media/${currentArticle?.links?.previous}`"
-    :linkNext="`/media/${currentArticle?.links?.next}`"
+    :textPrev="currentArticle?.links?.previous.length > 0 ? $t('mediaId.pervious') : $t('mediaId.back')" 
+    :textNext="currentArticle?.links?.next.length > 0 ? $t('mediaId.next') : $t('mediaId.back')"
+    :linkPrev="currentArticle?.links?.previous.length > 0 ? `/media/${currentArticle?.links?.previous}` : '/media'"
+    :linkNext="currentArticle?.links?.next.length > 0 ? `/media/${currentArticle?.links?.next}` : '/media'"
+    class="news-page__navigation"
   />
 </div>
 </template>
@@ -108,11 +108,8 @@ if (error.value) {
 <style lang="scss" scoped>
 .news-page__button {
   display: block;
-  padding: em(30) 0;
+  padding: em(40) 0;
   border-bottom: 1px solid var(--color-GRAY_LINE);
-  @include mq('desktop') {
-    padding: em(40) 0;
-  }
 }
 
 .news-page__date {
@@ -129,8 +126,20 @@ if (error.value) {
   }
 }
 
-.img {
+.news-page__preview {
   width: 100%;
   max-width: auto;
+  display: block;
+  margin-bottom: em(30);
+  @include mq('desktop') {
+  margin-bottom: em(40);
+  }
+}
+.news-page__navigation {
+  margin-top: em(80);
+  @include mq('desktop') {
+    margin-top: em(200);
+  }
+
 }
 </style>

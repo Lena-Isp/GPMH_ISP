@@ -138,10 +138,10 @@ const iconComponent = computed(() => {
     height: em(10);
   }
 }
-.up-button {
+.footer-button {
   @include mq('desktop') {
-    width: em(60);
-    height: em(60);
+    width: em(42);
+    height: em(42);
   }
 }
   

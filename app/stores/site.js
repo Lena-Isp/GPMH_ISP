@@ -5,6 +5,7 @@ export const useSiteStore = defineStore('site', () => {
   const settingsData = ref(null)
   const homePageData = ref(null)
   const strategyPageData= ref(null)
+  const partnerPageData= ref(null)
 
   //---------------------------------------------- ACTIONS ---------------------------------------------------------
   async function fetchSettings() {
@@ -28,6 +29,14 @@ export const useSiteStore = defineStore('site', () => {
     const response = await get('/pages/strategy')
     const payload = response?.data || response
     strategyPageData.value = payload
+    return payload
+  }
+  
+  async function fetchPartner() {
+    if (partnerPageData?.value) return partnerPageData?.value
+    const response = await get('/pages/partner')
+    const payload = response?.data || response
+    partnerPageData.value = payload
     return payload
   }
   
@@ -57,8 +66,10 @@ export const useSiteStore = defineStore('site', () => {
     homePageData,
     socialNetworks,
     strategyPageData,
+    partnerPageData,
     fetchSettings,
     fetchHomepage, 
-    fetchStrategy
+    fetchStrategy,
+    fetchPartner
   }
 })
