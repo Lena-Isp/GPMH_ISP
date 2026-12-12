@@ -30,9 +30,13 @@ function getAttribute(tag, name) {
   return decodeHtml(match?.[1] ?? match?.[2] ?? match?.[3] ?? '')
 }
 
-function getMetaContent(html, key, attribute = 'name') {
+function getMetaTags(html, key, attribute = 'name') {
   const tags = html.match(/<meta\b[^>]*>/gi) || []
-  const tag = tags.find(item => getAttribute(item, attribute).toLowerCase() === key.toLowerCase())
+  return tags.filter(item => getAttribute(item, attribute).toLowerCase() === key.toLowerCase())
+}
+
+function getMetaContent(html, key, attribute = 'name') {
+  const tag = getMetaTags(html, key, attribute)[0]
   return tag ? getAttribute(tag, 'content') : ''
 }
 
@@ -52,7 +56,11 @@ function getCount(html, tagName) {
 
 function hasServerRenderedBody(html) {
   const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] || ''
-  return body.replace(/<[^>]*>/g, '').replace(/\s+/g, '').length > 0
+  const visibleText = body
+    .replace(/<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/\s+/g, '')
+  return visibleText.length > 0
 }
 
 async function auditPage(url) {
@@ -96,7 +104,9 @@ async function auditPage(url) {
     }
 
     if (!result.title) addIssue('error', url, 'title', 'В SSR HTML отсутствует title.')
+    if (getCount(html, 'title') !== 1) addIssue('error', url, 'title-count', 'Ожидался ровно один title.')
     if (!result.description) addIssue('error', url, 'description', 'В SSR HTML отсутствует meta description.')
+    if (getMetaTags(html, 'description').length !== 1) addIssue('error', url, 'description-count', 'Ожидался ровно один meta description.')
     if (!result.h1) addIssue('error', url, 'h1', 'В SSR HTML отсутствует H1.')
     if (result.h1Count > 1) addIssue('warning', url, 'h1-count', 'Найдено несколько H1: ' + result.h1Count + '. Проверьте структуру заголовков.')
 
@@ -104,6 +114,9 @@ async function auditPage(url) {
       addIssue('error', url, 'canonical', 'Ожидался ровно один canonical, найдено: ' + result.canonical.length + '.')
     } else {
       try {
+        if (!/^https?:\/\//i.test(result.canonical[0])) {
+          addIssue('error', url, 'canonical', 'Canonical должен быть абсолютным URL.')
+        }
         const canonicalUrl = new URL(result.canonical[0], url)
         const expectedUrl = new URL(url)
         expectedUrl.search = ''
