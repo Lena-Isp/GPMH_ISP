@@ -26,7 +26,7 @@ function decodeHtml(value = '') {
 }
 
 function getAttribute(tag, name) {
-  const match = tag.match(new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(?:"([^"]*)"|\\'([^\\']*)\\'|([^\\s>]+))', 'i'))
+  const match = tag.match(new RegExp("(?:^|\\s)" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", "i"))
   return decodeHtml(match?.[1] ?? match?.[2] ?? match?.[3] ?? '')
 }
 
